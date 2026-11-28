@@ -29,8 +29,8 @@ export const site = {
   city: "Kinshasa",
   country: "République démocratique du Congo",
   /** Numéro WhatsApp au format international, sans « + » ni espaces. */
-  whatsapp: "243999983163" as string | null,
-  whatsappDisplay: "+243 999 983 163",
+  whatsapp: "243962382705" as string | null,
+  whatsappDisplay: "+243 962 382 705",
   /** URL de la page Facebook. À renseigner : le lien n'est affiché que s'il existe. */
   facebook: "https://www.facebook.com/share/19hxVg1UKn/" as string | null,
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
