@@ -39,6 +39,24 @@ export function Announcements({ posts }: { posts: SitePost[] }) {
                 <span className="text-xs text-ink-faint">{formatDate(p.created_at)}</span>
               </div>
               <h3 className="mt-4 text-xl font-semibold">{p.title}</h3>
+              {p.media_url && p.media_type === "image" && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={p.media_url}
+                  alt={p.title}
+                  loading="lazy"
+                  className="mt-4 max-h-80 w-full rounded-xl object-cover"
+                />
+              )}
+              {p.media_url && p.media_type === "video" && (
+                <video
+                  src={p.media_url}
+                  controls
+                  playsInline
+                  preload="metadata"
+                  className="mt-4 max-h-96 w-full rounded-xl bg-black"
+                />
+              )}
               {p.body && (
                 <p className="mt-3 whitespace-pre-line leading-relaxed text-ink-muted">{p.body}</p>
               )}
