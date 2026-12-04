@@ -9,14 +9,22 @@ import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
 import { Reveal } from "@/components/Reveal";
 import { Marquee } from "@/components/Marquee";
+import { Announcements } from "@/components/Announcements";
+import { getSitePosts } from "@/lib/announcements";
 
-export default function HomePage() {
+export default async function HomePage() {
+  const posts = await getSitePosts();
   return (
     <>
       <Header />
       <main id="contenu">
         <Hero />
         <Marquee />
+        {posts.length > 0 && (
+          <Reveal>
+            <Announcements posts={posts} />
+          </Reveal>
+        )}
         <Reveal>
           <Services />
         </Reveal>
