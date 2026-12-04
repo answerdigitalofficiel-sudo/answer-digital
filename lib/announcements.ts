@@ -8,6 +8,8 @@ export type SitePost = {
   kind: "annonce" | "actualite";
   pinned: boolean;
   created_at: string;
+  media_url?: string | null;
+  media_type?: "image" | "video" | null;
 };
 
 const ADG_URL = process.env.NEXT_PUBLIC_ADG_URL ?? "https://kearpnvypzztnnltmrpp.supabase.co";
