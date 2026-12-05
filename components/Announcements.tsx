@@ -13,6 +13,25 @@ function formatDate(iso: string): string {
   }
 }
 
+// Texte avec liens cliquables : les longues adresses passent à la ligne au lieu d'élargir la page.
+function linkify(text: string) {
+  return text.split(/(https?:\/\/\S+)/g).map((part, i) =>
+    /^https?:\/\//.test(part) ? (
+      <a
+        key={i}
+        href={part}
+        target="_blank"
+        rel="noopener noreferrer nofollow"
+        className="text-brand-green underline underline-offset-2 [overflow-wrap:anywhere]"
+      >
+        {part}
+      </a>
+    ) : (
+      part
+    ),
+  );
+}
+
 export function Announcements({ posts }: { posts: SitePost[] }) {
   if (posts.length === 0) return null;
   return (
@@ -24,9 +43,13 @@ export function Announcements({ posts }: { posts: SitePost[] }) {
             Les <span className="gradient-text">actualités</span> d'ANSWER DIGITAL
           </h2>
         </div>
-        <div className="mt-10 grid gap-5 md:grid-cols-2">
+        <div
+          className={`mt-8 grid grid-cols-1 gap-5 sm:mt-10 ${
+            posts.length > 1 ? "md:grid-cols-2" : "max-w-3xl"
+          }`}
+        >
           {posts.map((p) => (
-            <article key={p.id} className="card p-6 sm:p-7">
+            <article key={p.id} className="card min-w-0 overflow-hidden p-5 sm:p-7">
               <div className="flex flex-wrap items-center gap-2.5">
                 <span className="rounded-full bg-brand-green/15 px-3 py-1 text-xs font-semibold text-brand-green">
                   {p.kind === "actualite" ? "Actualité" : "Annonce"}
@@ -38,15 +61,17 @@ export function Announcements({ posts }: { posts: SitePost[] }) {
                 )}
                 <span className="text-xs text-ink-faint">{formatDate(p.created_at)}</span>
               </div>
-              <h3 className="mt-4 text-xl font-semibold">{p.title}</h3>
+              <h3 className="mt-4 break-words text-lg font-semibold sm:text-xl">{p.title}</h3>
               {p.media_url && p.media_type === "image" && (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={p.media_url}
-                  alt={p.title}
-                  loading="lazy"
-                  className="mt-4 max-h-80 w-full rounded-xl object-cover"
-                />
+                <div className="mt-4 overflow-hidden rounded-xl bg-black/20">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={p.media_url}
+                    alt={p.title}
+                    loading="lazy"
+                    className="block h-auto max-h-[28rem] w-full object-contain"
+                  />
+                </div>
               )}
               {p.media_url && p.media_type === "video" && (
                 <video
@@ -54,11 +79,13 @@ export function Announcements({ posts }: { posts: SitePost[] }) {
                   controls
                   playsInline
                   preload="metadata"
-                  className="mt-4 max-h-96 w-full rounded-xl bg-black"
+                  className="mt-4 block max-h-[28rem] w-full rounded-xl bg-black"
                 />
               )}
               {p.body && (
-                <p className="mt-3 whitespace-pre-line leading-relaxed text-ink-muted">{p.body}</p>
+                <p className="mt-3 whitespace-pre-line break-words text-[15px] leading-relaxed text-ink-muted sm:text-base">
+                  {linkify(p.body)}
+                </p>
               )}
             </article>
           ))}
