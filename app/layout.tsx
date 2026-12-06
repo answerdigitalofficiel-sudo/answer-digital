@@ -88,6 +88,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Aller au contenu
         </a>
+        {/* Filtre qui rend transparent le fond bleu du logo (le fichier officiel reste inchangé) */}
+        <svg width="0" height="0" aria-hidden="true" focusable="false" style={{ position: "absolute" }}>
+          <defs>
+            <filter id="logo-key" colorInterpolationFilters="sRGB" x="0" y="0" width="100%" height="100%">
+              <feColorMatrix
+                type="matrix"
+                values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  1.063 3.576 0.361 0 -0.65"
+              />
+            </filter>
+          </defs>
+        </svg>
         {children}
         <WhatsAppButton />
         <VisitTracker />
