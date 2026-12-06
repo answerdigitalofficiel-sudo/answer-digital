@@ -14,6 +14,7 @@ export function Logo({ className = "h-12 w-auto" }: { className?: string }) {
       height={460}
       priority
       className={className}
+      style={{ filter: "url(#logo-key)" }}
     />
   );
 }
